@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-canvas-card: var(--bg-card);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-error: #FF3B30;
+  
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Light Mode Palette - Apple Inspired Minimalist */
+  --bg-canvas: #F5F5F7;
+  --bg-card: #FFFFFF;
+  --text-ink: #1D1D1F;
+  --text-muted: #86868B;
+  --accent: #1D1D1F; /* Off-black */
+  --accent-hover: #000000;
+  --border-subtle: #E5E5EA;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode Palette - Stark Black */
+    --bg-canvas: #000000;
+    --bg-card: #1C1C1E;
+    --text-ink: #F5F5F7;
+    --text-muted: #86868B;
+    --accent: #F5F5F7; /* Off-white */
+    --accent-hover: #FFFFFF;
+    --border-subtle: #38383A;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom selection */
+::selection {
+  background-color: var(--text-ink);
+  color: var(--bg-canvas);
 }
